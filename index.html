@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LINE 招募聊天機器人｜作品案例</title>
+
+  <style>
+    :root{
+      --bg0:#070b16;
+      --bg1:#0b1220;
+      --text:#eaf0ff;
+      --muted:#b9c6ee;
+      --line:rgba(255,255,255,.10);
+      --line2:rgba(255,255,255,.16);
+      --accent:#7aa2ff;
+      --shadow:0 12px 30px rgba(0,0,0,.45);
+      --r:18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(122,162,255,.22), transparent 55%),
+        linear-gradient(180deg,var(--bg0),var(--bg1));
+      font-family: system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    }
+
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:980px;margin:0 auto;padding:26px 18px 70px}
+
+    /* Hero */
+    .hero{
+      padding:26px 22px;
+      border:1px solid var(--line);
+      border-radius:calc(var(--r) + 6px);
+      background:linear-gradient(180deg,rgba(16,26,46,.85),rgba(16,26,46,.55));
+      box-shadow:var(--shadow);
+    }
+
+    .kicker{font-size:13px;color:var(--muted);margin:0 0 8px}
+    h1{margin:0 0 10px;font-size:30px;line-height:1.2}
+    .sub{color:var(--muted);line-height:1.7;font-size:15px;max-width:70ch}
+
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+
+    .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .btn{
+      padding:10px 14px;
+      border-radius:14px;
+      border:1px solid var(--line2);
+      background:rgba(255,255,255,.06);
+      transition:.15s;
+    }
+    .btn:hover{background:rgba(255,255,255,.10)}
+
+    /* Layout */
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius:calc(var(--r) + 4px);
+      background:linear-gradient(180deg,rgba(16,26,46,.65),rgba(16,26,46,.45));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    /* Carousel */
+    .carousel{
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      background:rgba(0,0,0,.18);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .carousel::before,
+    .carousel::after{
+      content:"";
+      position:absolute;
+      top:0;bottom:0;
+      width:28px;
+      pointer-events:none;
+    }
+
+    .track{
+      display:flex;
+      gap:14px;
+      padding:16px;
+    }
+
+    .track img{
+      flex:0 0 88%;
+      aspect-ratio:9/16;
+      object-fit:cover;
+      scroll-snap-align:center;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:#000;
+      box-shadow:0 12px 28px rgba(0,0,0,.45);
+    }
+
+    .carousel::-webkit-scrollbar{height:6px}
+    .carousel::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.3);
+      border-radius:999px;
+    }
+
+    .p{padding:14px 16px 18px}
+    h2{margin:0 0 8px;font-size:18px}
+    ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.7;font-size:14px}
+
+    .section{
+      margin-top:18px;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:calc(var(--r) + 4px);
+      background:linear-gradient(180deg,rgba(16,26,46,.6),rgba(16,26,46,.45));
+      box-shadow:var(--shadow);
+    }
+
+    .ai-note{
+      margin-top:14px;
+      font-size:12px;
+      color:rgba(185,198,238,.85);
+      line-height:1.6;
+      border-left:3px solid rgba(122,162,255,.45);
+      padding-left:12px;
+    }
+
+    footer{
+      margin-top:18px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    /* ===== Carousel 縮圖 + Hover 浮動預覽（穩定版） ===== */
+
+/* Carousel 本體 */
+.carousel{
+  position: relative;
+  overflow: visible; /* 允許浮動預覽 */
+}
+
+/* 縮圖狀態：非常小、低干擾 */
+.track img{
+  flex: 0 0 26%;          /* ⬅ 更小 */
+  max-width: 26%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  scroll-snap-align: center;
+
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:#000;
+
+  transform: scale(0.8);
+  opacity: 0.7;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  transition: opacity .2s ease;
+  cursor: zoom-in;
+}
+
+/* Hover 時：用 after 做「浮動預覽」 */
+@media (hover:hover){
+  .track img:hover{
+    opacity: 1;
+  }
+
+  .track img:hover::after{
+    content: "";
+    position: fixed;                 /* ⬅ 關鍵：跳出所有欄位 */
+    top: 50%;
+    left: 50%;
+    width: min(360px, 40vw);
+    aspect-ratio: 9 / 16;
+
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: translate(-50%, -50%);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 30px 80px rgba(0,0,0,.75);
+
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  /* 把 img 的 src 映射給 after */
+  .track img{
+    background-image: attr(src url);
+  }
+}
+
+/* 手機：完全不做 hover 浮動 */
+@media (max-width: 768px){
+  .track img{
+    flex-basis: 70%;
+    max-width: 70%;
+    transform: scale(0.9);
+    opacity: 0.95;
+    background-image: none;
+  }
+}
+/* ===== 穩定版 Hover 放大預覽 ===== */
+
+/* 縮圖狀態：再小一點、低干擾 */
+.track img{
+  flex: 0 0 24%;
+  max-width: 24%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:#000;
+
+  transform: scale(0.75);
+  opacity: 0.65;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  transition: opacity .15s ease;
+  cursor: zoom-in;
+}
+
+/* Hover 時只是提高可讀性 */
+.track img:hover{
+  opacity: 1;
+}
+
+/* 浮動預覽容器（完全跳出欄位） */
+.hover-preview{
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 放大圖本體 */
+.hover-preview img{
+  width: min(360px, 42vw);
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.18);
+  background:#000;
+
+  box-shadow: 0 30px 80px rgba(0,0,0,.75);
+}
+
+/* 手機：不顯示 hover 預覽 */
+@media (max-width: 768px){
+  .hover-preview{ display:none !important; }
+  .track img{
+    flex-basis: 70%;
+    max-width: 70%;
+    transform: scale(0.9);
+    opacity: 0.95;
+  }
+}
+/* ===== Hover 預覽窗格（Dialog 風格） ===== */
+
+/* 半透明背景，不全黑，保留情境 */
+.preview-backdrop{
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(6,10,20,.55);
+  backdrop-filter: blur(4px);
+
+  z-index: 9999;
+  pointer-events: none; /* 不干擾滑鼠 */
+}
+
+/* 預覽窗格本體 */
+.preview-panel{
+  background: linear-gradient(180deg, rgba(20,30,55,.95), rgba(14,22,40,.95));
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 40px 120px rgba(0,0,0,.65),
+    inset 0 0 0 1px rgba(255,255,255,.06);
+
+  padding: 14px 14px 10px;
+  max-width: min(420px, 70vw);
+
+  transform: translateY(6px);
+}
+
+/* 圖片本體 */
+.preview-panel img{
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 12px;
+  background:#000;
+}
+
+/* 底部提示 */
+.preview-hint{
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(185,198,238,.85);
+  text-align: center;
+  letter-spacing: .3px;
+}
+
+/* 手機：不顯示 hover 預覽 */
+@media (max-width: 768px){
+  .preview-backdrop{ display:none !important; }
+}
+
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">作品案例 </p>
+    <h1>LINE 招募聊天機器人：招募流程自動化與資料結構化</h1>
+    <p class="sub">
+      透過結構化問答蒐集求職者資訊，並將資料自動彙整回傳管理端，
+      降低招募前段人工溝通成本，提升資料完整度與後續電訪／面試安排效率。
+    </p>
+
+    <div class="tags">
+      <span class="tag">LINE Bot</span>
+      <span class="tag">流程設計</span>
+      <span class="tag">資料結構化</span>
+      <span class="tag">自動化</span>
+    </div>
+
+    <div class="btns">
+      <a class="btn" href="https://youtube.com/shorts/1Bk_72j8r6s?feature=share" target="_blank">
+        ▶ 查看影片介紹（YouTube）
+      </a>
+      <a class="btn" href="#summary">🧩 履歷摘要</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <div class="carousel">
+        <div class="track">
+          <img src="1.jpg">
+          <img src="2.jpg">
+          <img src="3.jpg">
+        </div>
+      </div>
+      <div class="p">
+        <h2>1) 需求確認與職缺分流</h2>
+        <ul>
+          <li>自動詢問應徵地點與職缺類型</li>
+          <li>降低重複溝通成本</li>
+          <li>提升第一階段回覆效率</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="carousel">
+        <div class="track">
+          <img src="4.jpg">
+        </div>
+      </div>
+      <div class="p">
+        <h2>2) 結構化資料蒐集</h2>
+        <ul>
+          <li>依序蒐集姓名、電話、交通方式、時段</li>
+          <li>資料格式一致，便於後續處理</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="carousel">
+        <div class="track">
+          <img src="5.jpg">
+        </div>
+      </div>
+      <div class="p">
+        <h2>3) 即時彙整與回傳</h2>
+        <ul>
+          <li>自動彙整求職者完整資訊</li>
+          <li>提供管理端快速判斷與電訪</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="carousel">
+        <div class="track">
+          <img src="6.jpg">
+        </div>
+      </div>
+      <div class="p">
+        <h2>4) 電訪後續流程銜接</h2>
+        <ul>
+          <li>清楚標示狀態（待電訪／已完成）</li>
+          <li>流程可追蹤、可管理</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <section id="summary" class="section">
+    <h3>履歷摘要</h3>
+    <p class="sub">
+      • 設計並實作 LINE 招募聊天機器人，將招募前段流程自動化<br>
+      • 以結構化問答蒐集資料，提升資料完整度與一致性<br>
+      • 自動彙整並回傳管理端，支援電訪與面試安排
+    </p>
+  </section>
+
+  <div class="ai-note">
+    ※ 本作品由本人主導設計與實作，過程中使用 AI 工具作為輔助，
+    協助釐清流程邏輯、優化文案與介面呈現，
+    核心架構、流程設計與最終決策皆由本人完成。
+  </div>
+
+  <footer>
+    © 黃巧馨｜作品集頁面
+  </footer>
+
+</div>
+<!-- Hover Preview -->
+<!-- Hover Preview Dialog -->
+<div id="hoverPreview" class="preview-backdrop">
+    <div class="preview-panel">
+      <img id="hoverPreviewImg" alt="preview">
+      <div class="preview-hint">預覽畫面（移開滑鼠即可關閉）</div>
+    </div>
+  </div>
+  
+  <script>
+    const preview = document.getElementById("hoverPreview");
+    const previewImg = document.getElementById("hoverPreviewImg");
+  
+    document.querySelectorAll(".track img").forEach(img => {
+      img.addEventListener("mouseenter", () => {
+        previewImg.src = img.src;
+        preview.style.display = "flex";
+      });
+  
+      img.addEventListener("mouseleave", () => {
+        preview.style.display = "none";
+        previewImg.src = "";
+      });
+    });
+  </script>
+  
+    
+</body>
+</html>
